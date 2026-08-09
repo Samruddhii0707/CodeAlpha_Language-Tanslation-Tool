@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="A professional Speech translation tool with copy and text-to-speech features."
+    >
+
+    <title>LinguaFlow | Speech Translation Tool</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Google Font -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- Background Decorations -->
+    <div class="background-shape shape-one"></div>
+    <div class="background-shape shape-two"></div>
+    <div class="background-shape shape-three"></div>
+
+    <!-- Main Application -->
+    <main class="app-wrapper">
+
+        <!-- Header -->
+        <header class="app-header">
+
+            <div class="logo-box">
+                <i class="fa-solid fa-language"></i>
+            </div>
+
+            <div class="header-content">
+                <h1>TraslateX</h1>
+
+                <p>
+                    Translate your text quickly, clearly and effortlessly.
+                </p>
+            </div>
+
+
+            <button
+    type="button"
+    id="themeToggleBtn"
+    class="theme-toggle-btn"
+    aria-label="Switch theme"
+    title="Switch theme"
+>
+    <i id="themeIcon" class="fa-solid fa-moon"></i>
+</button>
+
+        </header>
+
+        <!-- Translation Card -->
+        <section class="translator-card">
+
+            <!-- Language Selection -->
+            <div class="language-selector">
+
+                <div class="language-field">
+                    <label for="fromLanguage">
+                        Source Language
+                    </label>
+
+                    <div class="select-wrapper">
+                        <i class="fa-solid fa-globe"></i>
+
+                        <select id="fromLanguage">
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Swap Button -->
+                <button
+                    type="button"
+                    id="swapBtn"
+                    class="swap-btn"
+                    title="Swap languages"
+                    aria-label="Swap source and target languages"
+                >
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </button>
+
+                <div class="language-field">
+                    <label for="toLanguage">
+                        Target Language
+                    </label>
+
+                    <div class="select-wrapper">
+                        <i class="fa-solid fa-globe"></i>
+
+                        <select id="toLanguage">
+                            <option value="mr">Marathi</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Translation Areas -->
+            <div class="translation-grid">
+
+                <!-- Input Section -->
+                <div class="text-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="panel-label">Original Text</span>
+                            <small>Enter the text you want to translate</small>
+                        </div>
+
+
+
+                        <div class="output-actions">
+                            <button 
+                            type="button"
+                            id="voiceInputBtn"
+                            class="icon-btn"
+                            title="Speak to type"
+                            aria-label="Speak to type"
+                            >
+                            <i id="voiceInputIcon" class="fa-solid fa-microphone"></i>
+                        </button>
+
+                        <button
+                            type="button"
+                            id="inputSpeakBtn"
+                            class="icon-btn"
+                            title="Listen to input text"
+                            aria-label="Listen to input text"
+                        >
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+
+                
+                    </div>
+                    </div>
+
+                    <textarea
+                        id="inputText"
+                        maxlength="500"
+                        placeholder="Type or paste your text here..."
+                    ></textarea>
+
+                    <div class="panel-footer">
+
+                        <button
+                            type="button"
+                            id="clearInputBtn"
+                            class="text-action-btn"
+                        >
+                            <i class="fa-solid fa-eraser"></i>
+                            Clear
+                        </button>
+
+                        <span id="characterCount">
+                            0 / 500
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- Output Section -->
+                <div class="text-panel output-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="panel-label">Translated Text</span>
+                            <small>Your translated result will appear here</small>
+                        </div>
+
+                        <div class="output-actions">
+
+                            <button
+                                type="button"
+                                id="copyBtn"
+                                class="icon-btn"
+                                title="Copy translation"
+                                aria-label="Copy translated text"
+                            >
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+
+                            <button
+                                type="button"
+                                id="speakBtn"
+                                class="icon-btn"
+                                title="Listen to translation"
+                                aria-label="Listen to translated text"
+                            >
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+
+
+
+                             <button
+    type="button"
+    id="downloadTxtBtn"
+    class="icon-btn"
+    title="Download as TXT"
+    aria-label="Download translation as TXT"
+>
+    <i class="fa-solid fa-file-lines"></i>
+</button>
+
+<button
+    type="button"
+    id="downloadPdfBtn"
+    class="icon-btn"
+    title="Download as PDF"
+    aria-label="Download translation as PDF"
+>
+    <i class="fa-solid fa-file-pdf"></i>
+</button>
+
+                        </div>
+
+                    </div>
+
+                    <textarea
+                        id="outputText"
+                        readonly
+                        placeholder="Translation will appear here..."
+                    ></textarea>
+
+                    <div class="panel-footer output-footer">
+
+                        <span id="translationStatus">
+                            Ready to translate
+                        </span>
+
+                        <span id="copyStatus"></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Translate Button -->
+            <button
+                type="button"
+                id="translateBtn"
+                class="translate-btn"
+            >
+                <span class="button-content">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    <span id="translateButtonText">
+                        Translate Text
+                    </span>
+
+                </span>
+
+                <span
+                    id="loadingSpinner"
+                    class="loading-spinner hidden"
+                ></span>
+            </button>
+
+            <!-- Error Message -->
+            <div
+                id="messageBox"
+                class="message-box hidden"
+                role="alert"
+            >
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                <span id="messageText"></span>
+            </div>
+
+        </section>
+
+        <!-- Feature Section -->
+        <section class="features-section">
+
+            <div class="feature-item">
+                <i class="fa-solid fa-bolt"></i>
+
+                <div>
+                    <h3>Fast Translation</h3>
+                    <p>Receive translations within seconds.</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <i class="fa-solid fa-language"></i>
+
+                <div>
+                    <h3>Multiple Languages</h3>
+                    <p>Translate text across popular languages.</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <i class="fa-solid fa-volume-high"></i>
+
+                <div>
+                    <h3>Text-to-Speech</h3>
+                    <p>Listen to the translated text clearly.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Translation History -->
+
+<section class="history-section">
+
+    <div class="history-header">
+
+        <h2>
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            Recent Translations
+        </h2>
+
+        <button
+            id="clearHistoryBtn"
+            class="clear-history-btn"
+        >
+            <i class="fa-solid fa-trash"></i>
+            Clear History
+        </button>
+
+    </div>
+
+    <div
+        id="historyContainer"
+        class="history-container"
+    >
+
+        <p class="empty-history">
+            No translations yet.
+        </p>
+
+    </div>
+
+</section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+
+            <p>
+                Designed and developed for Speech Translation Tool Project
+            </p>
+
+            <span>
+                <i class="fa-solid fa-code"></i>
+                HTML, CSS, JavaScript and Translation API
+            </span>
+
+        </footer>
+
+
+
+
+        <!-- Toast Notification -->
+
+<div id="toast" class="toast">
+
+    <i id="toastIcon"
+       class="fa-solid fa-circle-check"></i>
+
+    <span id="toastMessage">
+        Success
+    </span>
+
+</div>
+
+    </main>
+
+    <!-- JavaScript Files -->
+     <script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"></script>
+    <script src="languages.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
